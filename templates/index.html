@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/indexbaru.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>Klasifikasi Kualitas Telur Konsumsi</title>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <a href="#">EGGrade</a>
+        </div>
+        <div class="nav-links">
+            <a href="#about">Tentang Website</a>
+            <a href="#metode">Metode</a>
+            <a href="#akurasi">Akurasi</a>
+        </div>
+        <button onclick="window.location.href='/cnn'"><i class="ri-microscope-fill"></i>Klasifikasi</button>
+    </nav>
+
+    <div class="hero">
+        <div class="left-section">
+            <div class="top">
+                <h2>Klasifikasi Kualitas Telur Konsumsi Menggunakan Sistem Cerdas</h2>
+                <p>
+                    Klasifikasi Kualitas Telur Konsumsi Dari Kerabang Menggunakan Metode CNN dan KNN.
+                </p>
+
+                <div class="buttons">
+                    <button class="doc" onclick="window.location.href='/cnn'">Coba Klasifikasi <i class="ri-arrow-right-line"></i></button>
+                </div>
+            </div>
+            <!-- <div class="bottom">
+                <p>Other Socials:</p>
+                <div class="icons">
+                    <i class="ri-youtube-line"></i>
+                    <i class="ri-twitter-x-line"></i>
+                    <i class="ri-linkedin-box-line"></i>
+                    <i class="ri-instagram-line"></i>
+                </div>
+            </div> -->
+        </div>
+
+        <img src="/static/sufeadmin/images/hero.png">
+
+    </div>
+
+    <div class="about" id="about">
+        <p>Tentang Website</p>
+        <h2>Memudahkan Klasifikasi Telur Konsumsi Menggunakan Sistem Cerdas</h2>
+        <div class="items">
+            <div class="item">
+                <div class="inner">
+                    <img src="/static/sufeadmin/images/manual.jpg">
+                    <a href="#" style="font-weight: 600;">Klasifikasi Telur Manual</a>
+                    <p style="color:rgb(69, 69, 69);">Klasifikasi telur manual berfokus pada penilaian kualitas berdasarkan karakteristik kerabang, seperti warna, tekstur, dan kebersihan. Metode ini dilakukan oleh peternak, namun dapat menghadapi masalah ketidakakuratan dan subjektivitas.</p>
+                </div>
+            </div>
+            <div class="item">
+                <div class="inner">
+                    <img src="/static/sufeadmin/images/item-2.jpg">
+                    <a href="#" style="font-weight: 600;">Sistem Cerdas</a>
+                    <p style="color: rgb(69, 69, 69);">Sistem cerdas menggunakan teknologi seperti CNN dan KNN untuk mengklasifikasikan kualitas telur secara otomatis melalui analisis citra. Ini meningkatkan akurasi dan konsistensi penilaian, mengurangi kesalahan manusia.</p>
+                </div>
+            </div>
+            <div class="item">
+                <div class="inner">
+                    <img src="/static/sufeadmin/images/telur.png">
+                    <a href="#" style="font-weight: 600;">Penjagaan Kualitas Telur</a>
+                    <p style="color: rgb(69, 69, 69);">Penjagaan kualitas telur dengan sistem cerdas melibatkan penggunaan teknologi pengenalan citra dan algoritma pembelajaran mesin untuk memantau kondisi cangkang secara real-time. Sistem ini dapat mengidentifikasi kualitas dan cacat, memastikan telur tetap segar dan aman untuk konsumsi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="projects" id="metode">
+        <div class="inner">
+            <p class="debug"><i class="ri-command-line"></i> Sistem Cerdas</p>
+            <h2>Metode Klasifikasi</h2>
+            <p class="info">Beberapa Metode Dari Sistem Cerdas Yang Digunakan Untuk Klasifikasi Kualitas Telur Konsumsi.</p>
+            <!-- <button>Explore my projects <i class="ri-arrow-right-line"></i></button> -->
+
+            <div class="items">
+                <div class="item">
+                    <i class="ri-robot-2-line"></i>
+                    <a href="#">Metode CNN</a>
+                    <p>Metode Convolutional Neural Network (CNN) untuk klasifikasi kualitas telur dari cangkang mencakup:
+                       <ul>
+                        <li> Pengumpulan Data: Mengumpulkan gambar cangkang telur</li>
+                        <li> Preprocessing: Mengolah gambar untuk konsistensi</li>
+                        <li> Arsitektur CNN: Menggunakan lapisan konvolusi dan pooling untuk ekstraksi fitur</li>
+                        <li> Pelatihan: Melatih model dengan dataset berlabel</li>
+                        <li> Klasifikasi: Model mengklasifikasikan gambar baru berdasarkan kualitas</li>
+                       </ul><p>  Pendekatan ini memungkinkan klasifikasi cepat dan akurat.</p></p>
+                </div>
+                <div class="item">
+                    <i class="ri-robot-3-line"></i>
+                    <a href="#">Metode KNN</a>
+                    <p>Metode K-Nearest Neighbors (KNN) untuk klasifikasi kualitas telur dari cangkang meliputi:
+                        <ul>
+                            <li>Pengumpulan Data: Mengumpulkan fitur dari gambar cangkang telur, seperti warna dan tekstur</li>
+                            <li>Preprocessing: Mengolah data untuk memastikan keseragaman</li>
+                            <li>Pemilihan Parameter: Menentukan nilai K (jumlah tetangga terdekat) yang optimal</li>
+                            <li>Jarak: Menghitung jarak antara data baru dan data pelatihan untuk mengidentifikasi K tetangga terdekat</li>
+                            <li>Klasifikasi: Menentukan kualitas berdasarkan mayoritas label dari tetangga tersebut</li>
+                        </ul></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact" id="akurasi">
+        <h2>Akurasi Metode CNN dan KNN</h2>
+        <div class="items">
+            <div class="item">
+                <a href="#">Metode CNN</a>
+                <p> • Akurasi Metode Klasifikasi CNN Ketebalan Sebesar 97.14% <br>
+                    • Akurasi Metode Klasifikasi CNN Kebersihan Sebesar 85.87% <br>
+                    • Akurasi Metode Klasifikasi CNN Keretakan Sebesar 99.98% 
+                </p>
+                <!-- <button>Schedule a Call</button> -->
+            </div>
+            <div class="item">
+                <a href="#">Metode KNN</a>
+                <p> • Akurasi Metode Klasifikasi KNN Ketebalan Sebesar 97.79% <br>
+                    • Akurasi Metode Klasifikasi KNN Kebersihan Sebesar 98.49% </p>
+                <!-- <button>View My Work</button> -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <a href="#">Klasifikasi Kualitas Telur</a>
+        <a href="#">©Team Endog Asik 2024</a>
+    </footer>
+
+</body>
+
+</html>

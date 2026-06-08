@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Image</title>
+</head>
+<body>
+    <h1>Upload Images</h1>
+    <form action="/" method="POST" enctype="multipart/form-data">
+        <label for="image">Choose two images:</label><br><br>
+        <input type="file" name="image" accept="image/*" multiple><br><br>
+        <div class="form-group">
+            <button type="submit" name="cek_ketebalan" class="btn btn-primary">Cek Ketebalan</button>
+            <button type="submit" name="cek_kebersihan" class="btn btn-success">Cek Kebersihan</button>
+            <button type="submit" name="cek_grade" class="btn btn-warning">Cek Grade</button>
+        </div>
+    </form>
+</body>
+</html>

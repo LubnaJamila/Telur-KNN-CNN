@@ -1,0 +1,574 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Klasifikasi Telur</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <meta name="description" content="Klasifikasi Telur menggunakan Model CNN">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="apple-icon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/normalize.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/themify-icons.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/flag-icon.min.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/cs-skin-elastic.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/scss/style.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/scss/widgets.css">
+    <link href="/static/sufeadmin/assets/css/lib/vector-map/jqvmap.min.css" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+   
+</head>
+
+
+<body>
+
+    <!-- Left Panel -->
+    <aside id="left-panel" class="left-panel">
+        <nav class="navbar navbar-expand-sm navbar-default">
+            <div class="navbar-header">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-menu"
+                    aria-controls="main-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" href="./"><h4>EGGrade</h4></a>
+                <a class="navbar-brand hidden" href="./"><img src="/static/sufeadmin/images/logo2.png" alt="Logo"></a>
+            </div>
+
+            <div id="main-menu" class="main-menu collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+
+
+
+
+                    <li class="menu-item-has-children active dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon ti-layout-grid2"></i>Metode CNN</a>
+                        <ul class="sub-menu children dropdown-menu">
+                            <li><i class="ti-layout-grid3"></i><a href="/cnn">CNN Lengkap</a></li>
+                            <li><i class="ti-layout-grid4"></i><a href="/cnnretak">CNN Keretakan</a></li>
+                            <li><i class="ti-layout-grid3-alt"></i><a href="/cnnbersih">CNN Kebersihan</a></li>
+                            <li><i class="ti-layout-grid4-alt"></i><a href="/cnntebal">CNN Ketebalan</a></li>
+                        </ul>
+                    </li>
+
+
+                    <li class="menu-item-has-children dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon ti-layout-column2"></i>Metode KNN</a>
+                        <ul class="sub-menu children dropdown-menu">
+                            <li><i class="ti-layout-column3"></i><a href="/knn">KNN Lengkap</a></li>
+                            <li><i class="ti-layout-column4"></i><a href="/knnbersih">KNN Kebersihan</a></li>
+                            <li><i class="ti-layout-column2-alt"></i><a href="/knntebal">KNN Ketebalan</a></li>
+                        </ul>
+                    </li>
+
+                    <h3 class="menu-title"></h3>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Right Panel -->
+    <div id="right-panel" class="right-panel">
+
+        <!-- Header -->
+        <header id="header" class="header">
+            <div class="header-menu">
+                <div class="col-sm-7">
+                    <a id="menuToggle" class="menutoggle pull-left"><i class="fa fa-tasks"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content mt-3">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Input Gambar</h4>
+                        </div>
+                        <div class="card-body">
+                            <form action="/cnn" method="post" enctype="multipart/form-data">
+                                <div class="row form-group">
+                                    <div class="col col-md-3">
+                                        <label for="file-input" class="form-control-label">File input</label>
+                                    </div>
+                                    <div class="col-12 col-md-9">
+                                        <input type="file" id="file-input" name="my_images" class="form-control-file" required multiple accept=".png, .jpg, .jpeg" onchange="checkFileLimit(this)">
+                                        <small class="text-danger" id="file-error" style="display: none;">Maximal 2 gambar yang diizinkan.</small>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3"></div>
+                                    <button type="submit" class="btn btn-dark">Kirim</button>
+                                </div>
+                            </form>
+                            
+                            <script>
+                                function checkFileLimit(input) {
+                                    if (input.files.length > 2) {
+                                        document.getElementById('file-error').style.display = 'block';
+                                        input.value = ''; // Reset the input if limit exceeded
+                                    } else {
+                                        document.getElementById('file-error').style.display = 'none';
+                                    }
+                                }
+                            </script>
+                            
+                            
+                        </div>
+
+                       
+                        <div class="card-header">
+                            <h4>Akurasi Klasifikasi Ketebalan Sebesar 97.14%</h4>
+                        </div>
+                        <div class="card-header">
+                            <h4>Akurasi Klasifikasi Kebersihan Sebesar 85.87%</h4>
+                        </div>
+                        <div class="card-header">
+                            <h4>Akurasi Klasifikasi Keretakan Sebesar 99.98%</h4>
+                        </div>
+                        <button type="button" class="btn btn-dark mb-1" data-toggle="modal" data-target="#scrollmodal">
+                            Tampilkan Proses
+                        </button>
+                        
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Hasil Klasifikasi</h4>
+                        </div>
+                        <div class="card-body text-center">
+                            {% if results %}
+                                {% for result in results %}
+                                    <div class="result-item">
+                                        <h4>Gambar Telur {{ loop.index }}:</h4>  <!-- Menampilkan img1, img2, dst -->
+                                        <img src="{{ url_for('static', filename=result.original_img_path.split('/')[-1]) }}" height="200" alt="Gambar yang Diupload">
+                                        <h4>Ketebalan:
+                                            {% if result.warna == 'tebal' %}
+                                                <strong>Tebal</strong>
+                                            {% elif result.warna == 'sedang' %}
+                                                <strong>Sedang</strong>
+                                            {% elif result.warna == 'tipis' %}
+                                                <strong>Tipis</strong>
+                                            {% else %}
+                                                Tidak diketahui
+                                            {% endif %}
+                                        </h4>
+                                        <h4>Status Kebersihan: <strong>{{ result.kebersihan }}</strong></h4>
+                                        <h4>Status Keretakan: <strong>{{ result.keretakan }}</strong></h4>
+                                        <hr>
+                                    </div>
+                                {% endfor %}
+                            {% elif warning %}
+                                <h4 style="color: red;">{{ warning }}</h4>
+                                <img src="{{ url_for('static', filename=result.original_img_path.split('/')[-1]) }}" height="200" alt="Gambar yang Diupload">
+                            {% else %}
+                                <p>Silakan unggah gambar untuk klasifikasi.</p>
+                            {% endif %}
+                            <!-- <h1>Weight Monitor</h1>
+                                    <div id="weight-display">
+                                        Current Weight: <span id="weight-value">0.00</span> 
+                                    </div>
+                                    <div id="timestamp">Last Updated: -</div>
+                                    <div id="weight-status">Status: Waiting...</div>
+                                    <div id="status" class="status">Waiting for weight data...</div> -->
+                        </div>
+                        
+                        
+                        <div class="card-body text-center">
+                            {% if results %}
+                            {% set keretakan1 = results[0].keretakan %}
+                            {% set keretakan2 = results[1].keretakan if results|length > 1 else None %}
+                            {% set warna1 = results[0].warna %}
+                            {% set warna2 = results[1].warna if results|length > 1 else None %}
+                            {% set kebersihan1 = results[0].kebersihan %}
+                            {% set kebersihan2 = results[1].kebersihan if results|length > 1 else None %}
+                            {% set grade = 'Tidak Masuk Grade' %}
+                            {% set alasan = 'Tidak memenuhi kriteria yang ada.' %}
+                        
+                            {% if keretakan1 == 'pecah' or keretakan2 == 'pecah' %}
+                                {% set grade = 'Reject' %}
+                                {% set alasan = 'Terdapat telur yang pecah.' %}
+                            {% elif keretakan1 == 'normal' and (keretakan2 == 'normal' or keretakan2 is none) %}
+                                {% if warna1 == 'tebal' and warna2 == 'tebal' and kebersihan1 == 'bersih' and kebersihan2 == 'bersih' %}
+                                    {% set grade = 'Grade A' %}
+                                    {% set alasan = 'Kedua telur memiliki warna tebal dan kebersihan sangat baik.' %}
+                                {% elif warna1 == 'tebal' and warna2 == 'tebal' and kebersihan1 in ['sedikit', 'sedikit kotor'] and kebersihan2 in ['sedikit', 'sedikit kotor'] %}
+                                    {% set grade = 'Grade B' %}
+                                    {% set alasan = 'Kedua telur memiliki warna tebal tetapi kebersihan kurang sempurna.' %}
+                                {% elif warna1 == 'tebal' and warna2 == 'tebal' and (
+                                    (kebersihan1 == 'sedikit' and kebersihan2 == 'bersih') or 
+                                    (kebersihan1 == 'bersih' and kebersihan2 == 'sedikit')) %}
+                                    {% set grade = 'Grade B' %}
+                                    {% set alasan = 'Kedua telur memiliki warna tebal tetapi kebersihan kurang sempurna.' %}
+
+
+
+
+                                {% elif warna1 == 'tebal' and warna2 == 'tebal' and (kebersihan1 == 'bersih' and kebersihan2 == 'kotor') %}
+                                    {% set grade = 'Grade C' %}
+                                    {% set alasan = 'Kedua telur memiliki warna tebal tetapi kebersihan kurang sempurna.' %}
+
+                                {% elif warna1 == 'sedang' and warna2 == 'sedang' and kebersihan1 == 'bersih' and kebersihan2 == 'bersih' %}
+                                    {% set grade = 'Grade B' %}
+                                    {% set alasan = 'Kedua telur memiliki warna sedang dan kebersihan baik.' %}
+                                {% elif warna1 == 'tipis' and warna2 == 'tipis' and kebersihan1 == 'bersih' and kebersihan2 == 'bersih' %}
+                                    {% set grade = 'Grade B' %}
+                                    {% set alasan = 'Kedua telur memiliki warna tipis tetapi kebersihan sangat baik.' %}
+                                {% elif warna1 == 'tipis' and warna2 == 'tipis' and (kebersihan1 in ['kotor', 'sedikit'] or kebersihan2 in ['kotor', 'sedikit']) %}
+                                    {% set grade = 'Grade C' %}
+                                    {% set alasan = 'Kedua telur memiliki warna tipis dengan kebersihan yang kurang baik.' %}
+                                {% elif warna1 == 'sedang' and warna2 == 'sedang' and (kebersihan1 in ['kotor', 'sedikit'] or kebersihan2 in ['kotor', 'sedikit']) %}
+                                    {% set grade = 'Grade C' %}
+                                    {% set alasan = 'Kedua telur memiliki warna sedang dengan kebersihan yang kurang baik.' %}
+                                {% endif %}
+                            {% endif %}
+                             <!-- <h4>Hasil Awal Grading Telur: {{ grade }}</h4> -->
+                        
+<!-- Hasil Grading -->
+<h4>Hasil Grading Telur: <span id="current-grade">{{ grade }}</span></h4>
+<p>Alasan: <span id="reason">{{ alasan }}</span></p>
+<!-- <p>Status Berat: <span id="weight-status"></span></p>
+<p>Hasil Akhir Berat: <span id="final-weight-reason"></span></p> -->
+
+{% else %}
+<!-- <h4 id="no-results-message">Tidak ada hasil yang ditemukan</h4> -->
+{% endif %}
+                        </div>
+                        
+                        
+                    </div>
+                    
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+
+        <div class="modal fade" id="scrollmodal" tabindex="-1" role="dialog" aria-labelledby="scrollmodalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="scrollmodalLabel">Proses Klasifikasi</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                       
+                        {% if results %}
+                        {% for result in results %}
+                        <div class="result-item">
+
+                            <div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }}:</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <img class="mx-auto d-block" src="{{ url_for('static', filename=result.original_img_path.split('/')[-1]) }}" height="200" alt="Gambar Asli (BGR)">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }} Tanpa Latar Belakang:</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <img class="mx-auto d-block" src="{{ url_for('static', filename=result.cropped_img_path.split('/')[-1]) }}" height="200" alt="Gambar Tanpa Latar Belakang">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }} (RGB):</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <img class="mx-auto d-block" src="{{ url_for('static', filename=result.cropped_img_path.split('/')[-1]) }}" height="200" alt="Gambar Tanpa Latar Belakang"> <!-- Ganti dengan img_rgb_path jika ada -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }} Setelah Konvolusi:</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <img class="mx-auto d-block" src="{{ url_for('static', filename='uploads/' + result.convolved_img_path.split('/')[-1]) }}" height="200" alt="Hasil Konvolusi">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }} Setelah ReLU:</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <img class="mx-auto d-block" src="{{ url_for('static', filename='uploads/' + result.relu_img_path.split('/')[-1]) }}" height="200" alt="Hasil ReLU">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }} Setelah Max Pooling:</strong>
+                                    </div>
+                                    <div class="card-body">
+                                        <img class="mx-auto d-block" src="{{ url_for('static', filename='uploads/' + result.pooled_img_path.split('/')[-1]) }}" height="200" alt="Hasil Max Pooling">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h4>Ketebalan:
+                                {% if result.warna == 'tebal' %}
+                                    <strong>Tebal</strong>
+                                {% elif result.warna == 'sedang' %}
+                                    <strong>Sedang</strong>
+                                {% elif result.warna == 'tipis' %}
+                                    <strong>Tipis</strong>
+                                {% else %}
+                                    Tidak diketahui
+                                {% endif %}
+                            </h4>
+                            <h4>Status Kebersihan: <strong>{{ result.kebersihan }}</strong></h4>
+                            <h4>Status Keretakan: <strong>{{ result.keretakan }}</strong></h4>
+                            
+
+                        </div>
+                    {% endfor %}
+                {% elif warning %}
+                    <h4 style="color: red;">{{ warning }}</h4>
+                    <img src="{{ url_for('static', filename=result.img_path.split('/')[-1]) }}" height="200" alt="Gambar yang Diupload">
+                {% else %}
+                    <p>Silakan unggah gambar untuk klasifikasi.</p>
+                {% endif %}
+            </div>
+            
+            
+            <div class="card-body text-center">
+                {% if results %}
+                {% set keretakan1 = results[0].keretakan %}
+                {% set keretakan2 = results[1].keretakan if results|length > 1 else None %}
+                {% set warna1 = results[0].warna %}
+                {% set warna2 = results[1].warna if results|length > 1 else None %}
+                {% set kebersihan1 = results[0].kebersihan %}
+                {% set kebersihan2 = results[1].kebersihan if results|length > 1 else None %}
+                {% set grade = 'Tidak Masuk Grade' %}
+                {% set alasan = 'Tidak memenuhi kriteria yang ada.' %}
+                
+                {% if keretakan1 == 'pecah' or keretakan2 == 'pecah' %}
+                    {% set grade = 'Reject' %}
+                    {% set alasan = 'Terdapat telur yang pecah.' %}
+                {% elif keretakan1 == 'normal' and (keretakan2 == 'normal' or keretakan2 is none) %}
+                    {% if warna1 == 'tebal' and warna2 == 'tebal' and kebersihan1 == 'bersih' and kebersihan2 == 'bersih' %}
+                        {% set grade = 'Grade A' %}
+                        {% set alasan = 'Kedua telur memiliki warna tebal dan kebersihan sangat baik.' %}
+                    {% elif warna1 == 'sedang' and warna2 == 'sedang' and kebersihan1 == 'bersih' and kebersihan2 == 'bersih' %}
+                        {% set grade = 'Grade B' %}
+                        {% set alasan = 'Kedua telur memiliki warna sedang dan kebersihan baik.' %}
+                    {% elif warna1 == 'tebal' and warna2 == 'tebal' and kebersihan1 == 'sedikit' and kebersihan2 == 'sedikit' %}
+                        {% set grade = 'Grade B' %}
+                        {% set alasan = 'Kedua telur memiliki warna tebal tetapi kebersihan kurang sempurna.' %}
+		            {% elif warna1 == 'tebal' and warna2 == 'tebal' and kebersihan1 == 'bersih' and kebersihan2 == 'sedikit' %}
+                        {% set grade = 'Grade B' %}
+                        {% set alasan = 'Kedua telur memiliki warna tebal tetapi kebersihan kurang sempurna.' %}
+		            {% elif warna1 == 'tebal' and warna2 == 'tebal' and kebersihan1 == 'sedikit' and kebersihan2 == 'bersih' %}
+                        {% set grade = 'Grade B' %}
+                        {% set alasan = 'Kedua telur memiliki warna tebal tetapi kebersihan kurang sempurna.' %}
+
+
+
+
+
+                    {% elif warna1 == 'tipis' and warna2 == 'tipis' and kebersihan1 == 'bersih' and kebersihan2 == 'bersih' %}
+                        {% set grade = 'Grade B' %}
+                        {% set alasan = 'Kedua telur memiliki warna tipis tetapi kebersihan sangat baik.' %}
+                    {% elif warna1 == 'tipis' and warna2 == 'tipis' and (kebersihan1 in ['kotor', 'sedikit'] or kebersihan2 in ['kotor', 'sedikit']) %}
+                        {% set grade = 'Grade C' %}
+                        {% set alasan = 'Kedua telur memiliki warna tipis dengan kebersihan yang kurang baik.' %}
+		            {% elif warna1 == 'sedang' and warna2 == 'sedang' and (kebersihan1 in ['kotor', 'sedikit'] or kebersihan2 in ['kotor', 'sedikit']) %}
+                        {% set grade = 'Grade C' %}
+                        {% set alasan = 'Kedua telur memiliki warna sedang dengan kebersihan yang kurang baik.' %}
+
+                    {% endif %}
+                {% endif %}
+                
+                <h4>Hasil Grading Telur: {{ grade }}</h4>
+                <p>Alasan: {{ alasan }}</p>
+                <p>Hasil Akhir Berat: <span id="final-weight-reason"></span></p>
+                {% else %}
+                <!-- <h4>Tidak ada hasil yang ditemukan</h4> -->
+                {% endif %}
+            </div>
+            
+                
+                
+
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-dark" data-dismiss="modal">Kembali</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="/static/sufeadmin/assets/js/vendor/jquery-2.1.4.min.js"></script>
+        <script src="/static/sufeadmin/assets/js/plugins.js"></script>
+        <script src="/static/sufeadmin/assets/js/main.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/chart-js/Chart.bundle.js"></script>
+        <script src="/static/sufeadmin/assets/js/dashboard.js"></script>
+        <script src="/static/sufeadmin/assets/js/widgets.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/vector-map/jquery.vmap.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/vector-map/jquery.vmap.min.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/vector-map/jquery.vmap.sampledata.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/vector-map/country/jquery.vmap.world.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js"></script>
+
+        <script>
+            const ESP32_IP = 'http://192.168.43.200'; // Sesuaikan dengan IP ESP32 Anda
+        
+            // Fungsi untuk memperbarui data berat dan grade langsung berdasarkan server-side rendering
+            function updateWeightAndGrade() {
+                $.ajax({
+                    url: '/get_current_weight', // Endpoint untuk mendapatkan berat terbaru
+                    method: 'GET',
+                    success: function (response) {
+                        if (response.status === 'success') {
+                            const weight = parseFloat(response.weight).toFixed(2); // Ambil berat terbaru
+                            const timestamp = response.timestamp || 'N/A';
+                            const gradeFromServer = '{{ grade }}'; // Ambil grade langsung dari server-side
+        
+                            $('#weight-value').text(weight + ' kg');
+                            $('#timestamp').text('Last Updated: ' + timestamp);
+        
+                            // Tentukan kategori berat berdasarkan nilai berat
+                            let statusText = '';
+                            if (weight <= 0.05) {
+                                statusText = 'Kecil';
+                            } else if (weight > 0.05 && weight <= 0.06) {
+                                statusText = 'Sedang';
+                            } else if (weight > 0.06) {
+                                statusText = 'Besar';
+                            } else {
+                                console.error("Berat tidak valid:", weight);
+                                statusText = 'Tidak Diketahui';
+                            }
+                            console.log("Status berat:", statusText);
+        
+                            // Update status kategori berat
+                            $('#weight-status').text('Status: ' + statusText)
+                                .removeClass('error');
+                            // Update status untuk data diterima
+                            $('#status').text('Data received successfully')
+                                .removeClass('error');
+        
+                            // Tentukan grade final berdasarkan berat dan grade awal dari SSR
+                            let finalGrade = gradeFromServer;
+                            let finalReason = '';
+        
+                            if (gradeFromServer === 'Grade A') {
+                                if (statusText === 'Besar') {
+                                    finalGrade = 'Grade A';
+                                    finalReason = 'Status telur besar, tetap Grade A.';
+                                } else if (statusText === 'Sedang') {
+                                    finalGrade = 'Grade B';
+                                    finalReason = 'Telur awalnya Grade A, tetapi status telur sedang, menjadi Grade B.';
+                                } else if (statusText === 'Kecil') {
+                                    finalGrade = 'Grade B';
+                                    finalReason = 'Telur awalnya Grade A, tetapi status telur kecil, menjadi Grade B.';
+                                }
+                            } else if (gradeFromServer === 'Grade B') {
+                                if (statusText === 'Besar') {
+                                    finalGrade = 'Grade B';
+                                    finalReason = 'Status telur besar, tetap Grade B.';
+                                } else if (statusText === 'Sedang') {
+                                    finalGrade = 'Grade B';
+                                    finalReason = 'Status telur sedang, tetap Grade B.';
+                                } else if (statusText === 'Kecil') {
+                                    finalGrade = 'Grade C';
+                                    finalReason = 'Telur awalnya Grade B, tetapi status telur kecil, menjadi Grade C.';
+                                }
+                            } else if (gradeFromServer === 'Grade C') {
+                                if (statusText === 'Besar') {
+                                    finalGrade = 'Grade C';
+                                    finalReason = 'Status telur besar, tetap Grade C.';
+                                } else if (statusText === 'Sedang') {
+                                    finalGrade = 'Grade C';
+                                    finalReason = 'Status telur sedang, tetap Grade C.';
+                                } else if (statusText === 'Kecil') {
+                                    finalGrade = 'Grade C';
+                                    finalReason = 'Status telur kecil, tetap Grade C.';
+                                }
+                            } else {
+                                finalReason = 'Tidak memenuhi kriteria grading.';
+                                console.error("Grade awal tidak valid:", gradeFromServer);
+                            }
+        
+                            // Perbarui elemen dengan grade dan alasan final
+                            $('#grade-display').text(finalGrade);
+                            $('#final-weight-reason').text(finalReason);
+        
+                            console.log("Grade diperbarui berdasarkan berat:", finalGrade, finalReason);
+        
+                            // Kirim finalGrade ke ESP32
+                            sendToESP32(finalGrade);
+                        } else {
+                            console.error("Gagal mendapatkan data berat:", response.message);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Kesalahan koneksi:", error);
+                    }
+                });
+            }
+        
+            // Fungsi untuk mengirim data ke ESP32
+            function sendToESP32(grade) {
+                const url = `${ESP32_IP}/receive_message`;
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `msg=${encodeURIComponent(grade)}`
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log('Berhasil mengirim ke ESP32:', grade);
+                    } else {
+                        console.error('Gagal mengirim ke ESP32. Status:', response.status);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error saat mengirim data ke ESP32:', error);
+                });
+            }
+        
+            // Jalankan fungsi secara berkala untuk memperbarui data
+            setInterval(() => {
+                updateWeightAndGrade();
+            }, 1000); // Perbarui setiap 1 detik
+        </script>
+        
+            
+            
+
+    </div>
+</body>
+
+</html>

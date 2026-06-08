@@ -1,0 +1,8 @@
+2026-06-05 18:55:10,605 - Error loading TFLite model keretakan: Could not open 'model_keretakan.tflite'.
+2026-06-05 18:55:10,606 - Error loading TFLite model kebersihan: Could not open 'model_kebersihan.tflite'.
+2026-06-05 20:15:28,639 - Error loading TFLite model keretakan: Could not open 'model_keretakan.tflite'.
+2026-06-05 20:15:28,639 - Error loading TFLite model kebersihan: Could not open 'model_kebersihan.tflite'.
+2026-06-05 20:19:24,551 - Error loading TFLite model keretakan: Could not open 'model_kebersihan.tflite'.
+2026-06-05 20:19:24,552 - Error loading TFLite model kebersihan: Could not open 'model_kebersihan.tflite'.
+2026-06-07 07:05:30,931 - Model keretakan berhasil dimuat.
+2026-06-07 07:05:30,937 - Model kebersihan berhasil dimuat.

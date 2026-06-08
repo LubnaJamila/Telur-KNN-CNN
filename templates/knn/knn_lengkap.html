@@ -1,0 +1,574 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Klasifikasi Telur</title>
+    <meta name="description" content="Klasifikasi Telur menggunakan Model CNN">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="apple-icon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/normalize.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/themify-icons.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/flag-icon.min.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/css/cs-skin-elastic.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/scss/style.css">
+    <link rel="stylesheet" href="/static/sufeadmin/assets/scss/widgets.css">
+    <link href="/static/sufeadmin/assets/css/lib/vector-map/jqvmap.min.css" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+
+<body>
+
+    <!-- Left Panel -->
+     <aside id="left-panel" class="left-panel">
+        <nav class="navbar navbar-expand-sm navbar-default">
+            <div class="navbar-header">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-menu"
+                    aria-controls="main-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" href="./"><h4>EGGrade</h4></a>
+                <a class="navbar-brand hidden" href="./"><img src="/static/sufeadmin/images/logo2.png" alt="Logo"></a>
+            </div>
+
+            <div id="main-menu" class="main-menu collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+
+
+
+
+                    <li class="menu-item-has-children active dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon ti-layout-grid2"></i>Metode CNN</a>
+                        <ul class="sub-menu children dropdown-menu">
+                            <li><i class="ti-layout-grid3"></i><a href="/cnn">CNN Lengkap</a></li>
+                            <li><i class="ti-layout-grid4"></i><a href="/cnnretak">CNN Keretakan</a></li>
+                            <li><i class="ti-layout-grid3-alt"></i><a href="/cnnbersih">CNN Kebersihan</a></li>
+                            <li><i class="ti-layout-grid4-alt"></i><a href="/cnntebal">CNN Ketebalan</a></li>
+                        </ul>
+                    </li>
+
+
+                    <li class="menu-item-has-children dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="menu-icon ti-layout-column2"></i>Metode KNN</a>
+                        <ul class="sub-menu children dropdown-menu">
+                            <li><i class="ti-layout-column3"></i><a href="/knn">KNN Lengkap</a></li>
+                            <li><i class="ti-layout-column4"></i><a href="/knnbersih">KNN Kebersihan</a></li>
+                            <li><i class="ti-layout-column2-alt"></i><a href="/knntebal">KNN Ketebalan</a></li>
+                        </ul>
+                    </li>
+
+                    <h3 class="menu-title"></h3>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Right Panel -->
+    <div id="right-panel" class="right-panel">
+
+        <!-- Header -->
+        <header id="header" class="header">
+            <div class="header-menu">
+                <div class="col-sm-7">
+                    <a id="menuToggle" class="menutoggle pull-left"><i class="fa fa-tasks"></i></a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content mt-3">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Input Gambar</h4>
+                        </div>
+                        <div class="card-body">
+                            <form action="/knn" method="post" enctype="multipart/form-data">
+                                <div class="row form-group">
+                                    <div class="col col-md-3">
+                                        <label for="file-input" class="form-control-label">File input</label>
+                                    </div>
+                                    <div class="col-12 col-md-9">
+                                        <input type="file" id="file-input" name="image" class="form-control-file" required multiple accept=".png, .jpg, .jpeg" onchange="checkFileLimit(this)">
+                                        <small class="text-danger" id="file-error" style="display: none;">Maximal 2 gambar yang diizinkan.</small>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3"></div>
+                                    <button type="submit" class="btn btn-dark">Kirim</button>
+                                </div>
+                            </form>
+                            
+                            <script>
+                                function checkFileLimit(input) {
+                                    if (input.files.length > 2) {
+                                        document.getElementById('file-error').style.display = 'block';
+                                        input.value = ''; // Reset the input if limit exceeded
+                                    } else {
+                                        document.getElementById('file-error').style.display = 'none';
+                                    }
+                                }
+                            </script>
+                        </div>
+
+                        <div class="card-header">
+                            <h4>Akurasi Klasifikasi Ketebalan Sebesar 97,79%</h4>
+                        </div>
+                        <div class="card-header">
+                            <h4>Akurasi Klasifikasi Kebersihan Sebesar 98,49%</h4>
+                        </div>
+                        <button type="button" class="btn btn-dark mb-1" data-toggle="modal" data-target="#scrollmodal">
+                            Tampilkan Proses
+                        </button>
+                        
+                        
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Hasil Klasifikasi</h4>
+                        </div>
+                        <div class="card-body text-center">
+                            {% if error %}
+                                <h4 style="color: red;">{{ error }}</h4>
+                            {% elif results %}
+                                <h3>Hasil Klasifikasi</h3>
+                                {% for result in results %}
+                                    <div class="result-item">
+                                        <h4>Gambar Telur {{ loop.index }}:</h4>
+                                        <img src="{{ url_for('static', filename=result['original_img']) }}" height="200" alt="Gambar yang Diupload">
+                                        <h4>Klasifikasi Ketebalan: <strong>{{ result['ketebalan_prediction'] }}</strong></h4>
+                                        <h5>Rata-Rata Nilai RGB:</h5>
+                                        <p>R: {{ result.average_rgb[0] }} | G: {{ result.average_rgb[1] }} | B: {{ result.average_rgb[2] }}</p>
+                                        <h4>Klasifikasi Kebersihan: <strong>{{ result['kebersihan_prediction'] }}</strong></h4>
+                                        <h5>Fitur GLCM Gambar Telur {{ loop.index }}:</h5>
+                                        <p>
+                                            Kontras: {{ result['contrast'] }} | 
+                                            Korelasi: {{ result['correlation'] }} | 
+                                            Energi: {{ result['energy'] }} | 
+                                            Homogenitas: {{ result['homogeneity'] }} |
+                                            Dissimilarity: {{ result['dissimilarity'] }}
+                                        </p>
+                                        <hr style="height: 8px;">
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p>Silakan unggah gambar untuk klasifikasi.</p>
+                            {% endif %}
+                        </div>
+                        
+                        
+                        <div class="card-body text-center">
+                            {% if error %}
+                                <h4 style="color: red;">{{ error }}</h4>
+                            {% elif results and results|length == 2 %}
+                                {% set img1 = results[0] %}
+                                {% set img2 = results[1] %}
+                                {% set kebersihan1 = img1.kebersihan_prediction %}
+                                {% set kebersihan2 = img2.kebersihan_prediction %}
+                                {% set ketebalan1 = img1.ketebalan_prediction %}
+                                {% set ketebalan2 = img2.ketebalan_prediction %}
+                        
+                                {# Cleanliness Checks #}
+                                {% if kebersihan1 == 'Kotor' and kebersihan2 == 'Kotor' %}
+                                    <h4>Output: Telur C karena Kotor</h4>
+                                {% elif kebersihan1 == 'Kotor' and kebersihan2 == 'Sedikit Kotor' %}
+                                    <h4>Output: Telur C karena gambar 1 Kotor</h4>
+                                {% elif kebersihan1 == 'Sedikit Kotor' and kebersihan2 == 'Kotor' %}
+                                    <h4>Output: Telur C karena gambar 2 Kotor</h4>
+                                {% elif kebersihan1 == 'Kotor' and kebersihan2 == 'Bersih' %}
+                                    <h4>Output: Telur C karena gambar 1 Kotor</h4>
+                                {% elif kebersihan1 == 'Bersih' and kebersihan2 == 'Kotor' %}
+                                    <h4>Output: Telur C karena gambar 2 Kotor</h4>
+
+                                {% elif kebersihan1 == 'Bersih' and kebersihan2 == 'Bersih' %}
+                                    {% if ketebalan1 == 'Tebal' and ketebalan2 == 'Tebal' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade A, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tebal, Kebersihan = Bersih</h4>
+                                    {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 2 Memiliki Ketebalan = Sedang, Kebersihan = Bersih</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tebal' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 Memiliki Ketebalan = Sedang, Kebersihan = Bersih</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Sedang, Kebersihan = Bersih</h4>
+                                    {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                                    {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                                    {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tebal' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                                    {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                                    {% endif %}
+
+                                {# Checks for 'Sedikit Kotor' #}
+                                {% elif kebersihan1 == 'Sedikit Kotor' and kebersihan2 == 'Sedikit Kotor' %}
+                                    {% if ketebalan1 == 'Tebal' and ketebalan2 == 'Tebal' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tebal, Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 2 Memiliki Ketebalan = Sedang, Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 Memiliki Ketebalan = Sedang, Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Sedang, Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Sedang' and ketebalan1 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                                    {% endif %}
+                        
+                                {# Checks for 'bersih' #}
+                                {% elif kebersihan1 == 'Bersih' and kebersihan2 == 'Sedikit Kotor' %}
+                                    {% if ketebalan1 == 'Tebal' and ketebalan2 == 'Tebal' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tebal, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 2 Memiliki Ketebalan = Sedang, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 Memiliki Ketebalan = Sedang, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Sedang, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Sedang' and ketebalan1 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% endif %}
+                                
+                                {# Checks for other combinations with cleanliness #}
+                                {% elif kebersihan2 == 'Bersih' and kebersihan1 == 'Sedikit Kotor' %}
+                                    {% if ketebalan1 == 'Tebal' and ketebalan2 == 'Tebal' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tebal, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 2 Memiliki Ketebalan = Sedang, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 Memiliki Ketebalan = Sedang, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Sedang' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Sedang, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% elif ketebalan2 == 'Sedang' and ketebalan1 == 'Tipis' %}
+                                        <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                                    {% endif %}
+                                
+                                {# Fallback message if no conditions are met #}
+                                {% else %}
+                                    <p>Silakan unggah dua gambar untuk klasifikasi.</p>
+                                {% endif %}
+                            {% else %}
+                                <!-- <p>Silakan unggah dua gambar untuk klasifikasi.</p> -->
+                            {% endif %}
+                           
+                        </div>
+
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+
+        <div class="modal fade" id="scrollmodal" tabindex="-1" role="dialog" aria-labelledby="scrollmodalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="scrollmodalLabel">Proses Klasifikasi</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        {% if error %}
+                        <h4 style="color: red;">{{ error }}</h4>
+                    {% elif results %}
+                        {% for result in results %}
+                            <div class="result-item">
+                                <div>
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }}:</strong>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mx-auto d-block">
+                                                <img class="mx-auto d-block" src="{{ url_for('static', filename=result['original_img']) }}" height="200" alt="Gambar yang Diupload">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <div>
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }}: Tanpa Latar Belakang dan Crop:</strong>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mx-auto d-block">
+                                                <img class="mx-auto d-block" src="{{ url_for('static', filename=result['removed_bg_img']) }}" height="200" alt="Gambar Tanpa Latar Belakang">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }}: Denoised:</strong>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mx-auto d-block">
+                                                <img class="mx-auto d-block" src="{{ url_for('static', filename=result['denoised_img']) }}" height="200" alt="Gambar Denoised">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <div>
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }}: Grayscale:</strong>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mx-auto d-block">
+                                                <img class="mx-auto d-block" src="{{ url_for('static', filename=result['grayscale_img']) }}" height="200" alt="Gambar GLCM">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <div>
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <strong class="card-title mb-3 text-center">Gambar Telur {{ loop.index }}: GLCM:</strong>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mx-auto d-block">
+                                                <img class="mx-auto d-block" src="{{ url_for('static', filename=result['glcm_img']) }}" height="200" alt="Gambar Crop">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                
+                                
+                                <h4>Klasifikasi Ketebalan: <strong>{{ result['ketebalan_prediction'] }}</strong></h4>
+                                <h5>Rata-Rata Nilai RGB:</h5>
+                                <p>R: {{ result.average_rgb[0] }} | G: {{ result.average_rgb[1] }} | B: {{ result.average_rgb[2] }}</p>
+                                <h4>Klasifikasi Kebersihan: <strong>{{ result['kebersihan_prediction'] }}</strong></h4>
+                                
+                                <h5>Fitur GLCM Gambar Telur {{ loop.index }}:</h5>
+                                        <p>
+                                            Kontras: {{ result['contrast'] }} | 
+                                            Korelasi: {{ result['correlation'] }} | 
+                                            Energi: {{ result['energy'] }} | 
+                                            Homogenitas: {{ result['homogeneity'] }} |
+                                            Dissimilarity: {{ result['dissimilarity'] }}
+                                        </p>
+                                <hr>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>Silakan unggah gambar untuk klasifikasi.</p>
+                    {% endif %}
+                </div>
+                
+                <div class="card-body text-center">
+                    {% if error %}
+                        <h4 style="color: red;">{{ error }}</h4>
+                    {% elif results and results|length == 2 %}
+                        {% set img1 = results[0] %}
+                        {% set img2 = results[1] %}
+                        {% set kebersihan1 = img1.kebersihan_prediction %}
+                        {% set kebersihan2 = img2.kebersihan_prediction %}
+                        {% set ketebalan1 = img1.ketebalan_prediction %}
+                        {% set ketebalan2 = img2.ketebalan_prediction %}
+                
+                        {# Cleanliness Checks #}
+                        {% if kebersihan1 == 'Kotor' and kebersihan2 == 'Kotor' %}
+                            <h4>Output: Telur C karena Kotor</h4>
+                        {% elif kebersihan1 == 'Kotor' and kebersihan2 == 'Sedikit Kotor' %}
+                            <h4>Output: Telur C karena gambar 1 Kotor</h4>
+                        {% elif kebersihan1 == 'Sedikit Kotor' and kebersihan2 == 'Kotor' %}
+                            <h4>Output: Telur C karena gambar 2 Kotor</h4>
+                        {% elif kebersihan1 == 'Kotor' and kebersihan2 == 'Bersih' %}
+                            <h4>Output: Telur C karena gambar 1 Kotor</h4>
+                        {% elif kebersihan1 == 'Bersih' and kebersihan2 == 'Kotor' %}
+                            <h4>Output: Telur C karena gambar 2 Kotor</h4>
+
+                        {% elif kebersihan1 == 'Bersih' and kebersihan2 == 'Bersih' %}
+                            {% if ketebalan1 == 'Tebal' and ketebalan2 == 'Tebal' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade A, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tebal, Kebersihan = Bersih</h4>
+                            {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 2 Memiliki Ketebalan = Sedang, Kebersihan = Bersih</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tebal' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 Memiliki Ketebalan = Sedang, Kebersihan = Bersih</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Sedang, Kebersihan = Bersih</h4>
+                            {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                            {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                            {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tebal' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                            {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Kebersihan = Bersih</h4>
+                            {% endif %}
+
+                        {# Checks for 'Sedikit Kotor' #}
+                        {% elif kebersihan1 == 'Sedikit Kotor' and kebersihan2 == 'Sedikit Kotor' %}
+                            {% if ketebalan1 == 'Tebal' and ketebalan2 == 'Tebal' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tebal, Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 2 Memiliki Ketebalan = Sedang, Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 Memiliki Ketebalan = Sedang, Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Sedang, Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Sedang' and ketebalan1 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Kebersihan = Sedikit Kotor</h4>
+                            {% endif %}
+                
+                        {# Checks for 'bersih' #}
+                        {% elif kebersihan1 == 'Bersih' and kebersihan2 == 'Sedikit Kotor' %}
+                            {% if ketebalan1 == 'Tebal' and ketebalan2 == 'Tebal' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tebal, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 2 Memiliki Ketebalan = Sedang, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 Memiliki Ketebalan = Sedang, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Sedang, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Sedang' and ketebalan1 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Telur 2 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% endif %}
+                        
+                        {# Checks for other combinations with cleanliness #}
+                        {% elif kebersihan2 == 'Bersih' and kebersihan1 == 'Sedikit Kotor' %}
+                            {% if ketebalan1 == 'Tebal' and ketebalan2 == 'Tebal' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tebal, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 2 Memiliki Ketebalan = Sedang, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 Memiliki Ketebalan = Sedang, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Sedang' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade B, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Sedang, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tipis' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 dan Telur 2 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Tebal' and ketebalan1 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Tebal' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan1 == 'Sedang' and ketebalan2 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 2 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% elif ketebalan2 == 'Sedang' and ketebalan1 == 'Tipis' %}
+                                <h4>Output: Telur Termasuk Ke Dalam Grade C, Dikarenakan Telur 1 Memiliki Ketebalan = Tipis, Telur 1 Memiliki Kebersihan = Sedikit Kotor</h4>
+                            {% endif %}
+                        
+                        {# Fallback message if no conditions are met #}
+                        {% else %}
+                            <p>Silakan unggah dua gambar untuk klasifikasi.</p>
+                        {% endif %}
+                    {% else %}
+                        <p>Silakan unggah dua gambar untuk klasifikasi.</p>
+                    {% endif %}
+                </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-dark" data-dismiss="modal">Kembali</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="/static/sufeadmin/assets/js/vendor/jquery-2.1.4.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js"></script>
+        <script src="/static/sufeadmin/assets/js/plugins.js"></script>
+        <script src="/static/sufeadmin/assets/js/main.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/chart-js/Chart.bundle.js"></script>
+        <script src="/static/sufeadmin/assets/js/dashboard.js"></script>
+        <script src="/static/sufeadmin/assets/js/widgets.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/vector-map/jquery.vmap.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/vector-map/jquery.vmap.min.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/vector-map/jquery.vmap.sampledata.js"></script>
+        <script src="/static/sufeadmin/assets/js/lib/vector-map/country/jquery.vmap.world.js"></script>
+        <script>
+            function updateWeight() {
+                $.ajax({
+                    url: '/get_current_weight',
+                    method: 'GET',
+                    success: function(response) {
+                        if (response.status === "success") {
+                            // Pastikan hanya dua angka setelah koma
+                            $('#weight-value').text(parseFloat(response.weight).toFixed(2));
+    
+                            // Tampilkan timestamp
+                            $('#timestamp').text('Last Updated: ' + response.timestamp);
+    
+                            $('#status').text('Data received successfully')
+                                      .removeClass('error');
+                        } else {
+                            $('#status').text('Error: ' + response.message)
+                                      .addClass('error');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#status').text('Connection error: ' + error)
+                                  .addClass('error');
+                    }
+                });
+            }
+    
+            // Update weight setiap 1 detik
+            setInterval(updateWeight, 1000);
+            
+            // Update awal
+            updateWeight();
+        </script>
+    </div>
+</body>
+
+</html>
